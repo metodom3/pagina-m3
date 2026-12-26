@@ -241,6 +241,24 @@ footer a { color: var(--gold); text-decoration: none; font-weight: 700; }
 
  <a href="https://whatsapp.com" target="_blank" class="wpp">Falar no WhatsApp</a>
  
+<script>
+document.querySelectorAll('a').forEach(link => {
+  const txt = link.textContent.toLowerCase();
+  if (txt.includes('whatsapp')) {
+    link.href = 'https://wa.me' + '5565996809676';
+  } else if (txt.includes('calculadora')) {
+    link.href = 'https://github.io' + 'calculadora-m3motoboys/';
+  } else if (txt.includes('manual') || txt.includes('combo')) {
+    link.href = 'https://hotmart.com' + 'U108828902T?checkoutMode=10';
+  } else if (txt.includes('co-piloto')) {
+    link.href = 'https://hotmart.com' + 'M108919748U?checkoutMode=10';
+  } else if (txt.includes('instagram') || txt.includes('motoboyinteligente')) {
+    link.href = 'https://instagram.com' + 'motoboyinteligente.oficial/';
+  }
+});
+</script>
+</body>
+</html>
  
 </body>
 </html>
