@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -6,22 +6,12 @@
 <title>Método M³ | Gestão Inteligente de Mobilidade</title>
 <meta name="description" content="Descubra o custo real de cada quilômetro, blinde seu lucro contra corridas ciladas e assuma o controle do seu corre. Calculadora grátis, Manual Anti-Cilada e Co-Piloto M³ offline.">
 <style>
-:root{
-  --bg:#070b14;
-  --card:#0f1624;
-  --line:#222d42;
-  --gold:#d4af37;
-  --green:#2ecc71;
-  --text:#eef1f5;
-  --muted:#c9ced6;
-}
+:root{--bg:#07090c;--card:#10141a;--line:#2a2f38;--gold:#d4af37;--green:#2ecc71;--text:#eef1f5;--muted:#c9ced6}
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
-html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);line-height:1.55}
-header{position:sticky;top:0;background:rgba(7,11,20,.94);backdrop-filter:blur(8px);display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);z-index:10}
+header{position:sticky;top:0;background:rgba(7,9,12,.92);display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);z-index:10}
 .logo{font-weight:800;letter-spacing:.06em;color:var(--gold)}
-.btn{display:inline-block;background:var(--green);color:#04150a;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:12px;text-align:center;transition:transform .15s ease,opacity .15s ease}
-.btn:active{transform:scale(.98)}
+.btn{display:inline-block;background:var(--green);color:#04150a;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:12px;text-align:center}
 .btn.gold{background:var(--gold);color:#1a1402}
 .btn.ghost{background:transparent;color:var(--gold);border:1.5px solid var(--gold)}
 .btn.small{padding:10px 18px}
@@ -30,7 +20,8 @@ section{max-width:880px;margin:0 auto;padding:56px 20px}
 h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.15;margin:14px 0}
 h2{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.2;margin:10px 0 14px}
 p{color:var(--muted);margin-bottom:14px}
-.hero{text-align:center;padding-top:32px;border-top:1px solid var(--line)}
+.hero{text-align:center;padding-top:70px}
+.hero img{width:150px;height:150px;object-fit:cover;border-radius:50%;border:3px solid var(--gold);margin-bottom:22px}
 .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:26px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:26px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
@@ -47,7 +38,7 @@ ul.check li::before{content:'✓ ';color:var(--green);font-weight:800}
 .offer.featured{border:2px solid var(--green);position:relative}
 .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--green);color:#04150a;font-weight:800;font-size:.75rem;padding:5px 14px;border-radius:99px;white-space:nowrap}
 .level{color:var(--green);font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.guarantee{text-align:center;border:1.5px dashed var(--gold);border-radius:16px;padding:28px;margin-top:34px;background:rgba(212,175,55,.03)}
+.guarantee{text-align:center;border:1.5px dashed var(--gold);border-radius:16px;padding:28px;margin-top:34px}
 .guarantee h3{color:var(--gold);margin-bottom:8px}
 details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px}
 summary{font-weight:700;cursor:pointer}
@@ -55,22 +46,21 @@ details p{margin-top:10px;font-size:.95rem}
 footer{border-top:1px solid var(--line);text-align:center;padding:34px 20px;color:var(--muted);font-size:.88rem}
 footer a{color:var(--gold);text-decoration:none}
 .strike{text-decoration:line-through;color:var(--muted)}
-.quiz-section{text-align:center;padding-top:44px}
-.quiz-section img.escudo{width:140px;height:140px;object-fit:cover;border-radius:50%;border:3px solid var(--gold);margin-bottom:20px;background:#000;box-shadow:0 0 28px rgba(212,175,55,.18)}
+.quiz-section{text-align:center;padding-top:56px}
+.quiz-section img.escudo{width:150px;height:150px;object-fit:cover;border-radius:50%;border:3px solid var(--gold);margin-bottom:22px;background:#000}
 .quiz-kicker{color:var(--gold);font-weight:700;letter-spacing:.14em;font-size:.8rem;text-transform:uppercase}
 .quiz-section h1 .gold{color:var(--gold)}
 .quiz-sub{max-width:640px;margin:0 auto 26px}
-.quiz-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 20px;max-width:640px;margin:0 auto;text-align:left;box-shadow:0 12px 32px rgba(0,0,0,.35)}
-.progress{height:8px;background:#1b2436;border-radius:99px;overflow:hidden;margin-bottom:10px}
+.quiz-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 20px;max-width:640px;margin:0 auto;text-align:left}
+.progress{height:8px;background:#232a35;border-radius:99px;overflow:hidden;margin-bottom:8px}
 .progress>div{height:100%;width:0;background:linear-gradient(90deg,#9a7b24,var(--gold),#f0d27a);border-radius:99px;transition:width .35s ease}
-.step{color:var(--muted);font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.step{color:var(--muted);font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
 .q{font-size:1.35rem;font-weight:800;line-height:1.25;margin-bottom:6px;color:var(--text)}
 .qsub{color:var(--muted);font-size:.95rem;margin-bottom:18px}
-.opt{display:block;width:100%;text-align:left;background:#090e18;border:1.5px solid var(--line);color:var(--text);font-size:1.05rem;font-weight:700;padding:18px;border-radius:14px;margin-bottom:12px;cursor:pointer;min-height:60px;font-family:inherit;transition:border-color .15s ease,background .15s ease}
-.opt:hover{border-color:rgba(212,175,55,.55)}
+.opt{display:block;width:100%;text-align:left;background:#0b0f14;border:1.5px solid var(--line);color:var(--text);font-size:1.05rem;font-weight:700;padding:18px;border-radius:14px;margin-bottom:12px;cursor:pointer;min-height:60px;font-family:inherit}
 .opt:active,.opt.sel{border-color:var(--gold);background:#1c1808}
 .back{background:none;border:none;color:var(--gold);font-size:.95rem;font-weight:700;cursor:pointer;padding:10px 4px;font-family:inherit}
-.quiz-cta{display:block;width:100%;font-size:1.08rem;padding:18px 20px;border-radius:14px;min-height:60px;cursor:pointer}
+.quiz-cta{display:block;width:100%;font-size:1.08rem;padding:18px 20px;border-radius:14px;min-height:60px}
 .quiz-cta+.quiz-cta{margin-top:12px}
 .note{color:var(--muted);font-size:.85rem;text-align:center;margin-top:10px}
 .diag{border:1.5px solid var(--gold);border-radius:16px;padding:20px;margin:18px 0;background:#141007}
@@ -81,18 +71,18 @@ footer a{color:var(--gold);text-decoration:none}
 .row span{color:var(--muted)}
 .row strong{text-align:right;white-space:nowrap;color:var(--text)}
 .gold-t{color:var(--gold)}
-.aviso{color:var(--muted);font-size:.85rem;border-left:3px solid var(--gold);padding:8px 12px;margin:16px 0;background:rgba(212,175,55,.06);border-radius:0 8px 8px 0}
+.aviso{color:var(--muted);font-size:.85rem;border-left:3px solid var(--gold);padding:8px 12px;margin:16px 0;background:rgba(212,175,55,.06)}
 .hidden{display:none!important}
 </style>
 </head>
-<body>
+ <body>
 <header>
   <div class="logo">MÉTODO M³</div>
   <a class="btn gold small" href="#ofertas">Ver Soluções</a>
 </header>
 
 <section class="quiz-section" id="quiz">
-  <img class="escudo" src="escudo.jfif" alt="Escudo M³" onerror="this.style.display='none'">
+  <img class="escudo" src="escudo.jfif" alt="Escudo M³">
   <div class="quiz-kicker">Método M³ • Diagnóstico gratuito • Sem cadastro</div>
   <h1>Quanto você <span class="gold">perde por mês</span> sem controle?</h1>
   <p class="quiz-sub">6 perguntas rápidas, sem cadastro. A conta usa o custo real auditado de <strong style="color:var(--gold)">R$ 0,54 por km</strong> — gasolina, óleo, pneu, relação e manutenção somados. <strong style="color:var(--gold)">Mais de 70 mil km auditados. Mais de 14 mil entregas.</strong></p>
@@ -104,8 +94,8 @@ footer a{color:var(--gold);text-decoration:none}
   </div>
   <div class="quiz-card hidden" id="resultCard"></div>
 </section>
-
 <section class="hero">
+  <img src="escudo.jfif" alt="Escudo M³">
   <div class="kicker">Do Caderno ao Código • Gestão Inteligente de Mobilidade</div>
   <h1>Pare de trocar o desgaste da sua moto por dinheiro de troco.</h1>
   <p>Descubra o custo real de cada quilômetro rodado, blinde seu lucro contra corridas ciladas e assuma o controle total do seu corre diário.</p>
@@ -115,7 +105,6 @@ footer a{color:var(--gold);text-decoration:none}
     <a class="btn ghost" href="#ofertas">Conhecer o Ecossistema</a>
   </div>
 </section>
-
 <section>
   <div class="kicker">O problema</div>
   <h2>O prejuízo invisível de quem roda sem método</h2>
@@ -126,7 +115,6 @@ footer a{color:var(--gold);text-decoration:none}
     <div class="card"><h3>Dinheiro Misturado</h3><p>Quando o dinheiro da gasolina, da manutenção e das contas de casa ficam no mesmo bolso, a conta nunca fecha no fim do mês.</p></div>
   </div>
 </section>
-
 <section>
   <div class="kicker">Acesso gratuito • Sem cadastro</div>
   <h2>Calculadora M³ Anti-Cilada</h2>
@@ -148,7 +136,6 @@ footer a{color:var(--gold);text-decoration:none}
     <div class="card"><div class="num">3</div><h3>Seu Salário Limpo</h3><p>O lucro líquido real que sobra livre para você levar para casa, cuidar da família e investir com tranquilidade.</p></div>
   </div>
 </section>
-
 <section id="ofertas">
   <div class="kicker">Ecossistema oficial</div>
   <h2>Escolha seu nível de blindagem</h2>
@@ -201,7 +188,6 @@ footer a{color:var(--gold);text-decoration:none}
     <p>Se não fizer sentido pra sua operação, você pede o reembolso em até 7 dias pela Hotmart. Sem burocracia, sem ressentimento. O risco é meu, não seu.</p>
   </div>
 </section>
-
 <section>
   <div class="kicker">Perguntas frequentes</div>
   <h2>Antes de girar a chave</h2>
@@ -210,19 +196,19 @@ footer a{color:var(--gold);text-decoration:none}
   <details><summary>Serve pra motorista de aplicativo e mototaxista?</summary><p>Serve. O método foi auditado em moto de entrega, mas custo por km, 3 Potes e piso mínimo valem pra carro de app, mototáxi e pequeno frotista.</p></details>
   <details><summary>Como recebo depois de pagar?</summary><p>O acesso é imediato via Hotmart: você recebe o link no seu e-mail assim que o pagamento confirma.</p></details>
 </section>
-
 <footer>
   <p><strong style="color:var(--gold)">MÉTODO M³ | MOTOBOY INTELIGENTE</strong></p>
   <p>Motoboy na rua, gestão no bolso. <a class="link-insta" href="#" target="_blank" rel="noopener">@motoboyinteligente.oficial</a></p>
   <p>© 2026 Método M³. Todos os direitos reservados.</p>
 </footer>
+
 <script>
 var PROTO = "https:" + "//";
 var LINKS = {
   calc: PROTO + "metodom3.github.io" + "/calculadora-m3motoboys/",
-  manual: PROTO + "https://hotmart.com" + "/U108828902T?checkoutMode=10",
-  app: PROTO + "https://hotmart.com" + "/M108919748U?checkoutMode=10",
-  insta: PROTO + "https://instagram.com" + "/motoboyinteligente.oficial/",
+  manual: PROTO + "pay." + "hotmart.com" + "/U108828902T?checkoutMode=10",
+  app: PROTO + "pay." + "hotmart.com" + "/M108919748U?checkoutMode=10",
+  insta: PROTO + "www." + "instagram.com" + "/motoboyinteligente.oficial/",
   whats: PROTO + "wa.me" + "/5565996809676?text="
 };
 
@@ -377,7 +363,7 @@ function mostrarResultado(){
     '<div class="quiz-kicker">Seu diagnóstico M³</div>' +
     '<div class="diag"><div class="label">Provavelmente some sem controle</div>' +
     '<div class="perda">' + brl(c.perdaMin) + ' a ' + brl(c.perdaMax) + '<span style="font-size:1rem;color:var(--muted)"> /mês</span></div>' +
-    '<p style="color:var(--muted);font-size:.95rem;margin-bottom:0">Em corrida cilada aceita no escuro, retorno vazio não contado e manutenção paga no susto.</p></div>' +
+    '<p style="color:var(--muted);font-size:.95rem">Em corrida cilada aceita no escuro, retorno vazio não contado e manutenção paga no susto.</p></div>' +
     '<div class="rows">' +
       '<div class="row"><span>Você roda por mês</span><strong>' + num(c.kmMes) + ' km</strong></div>' +
       '<div class="row"><span>Faturamento bruto estimado</span><strong>' + brl(c.fatMes) + '/mês</strong></div>' +
