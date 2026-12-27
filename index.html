@@ -1,395 +1,262 @@
-<!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Método M³ | Gestão Inteligente de Mobilidade</title>
-<meta name="description" content="Descubra o custo real de cada quilômetro, blinde seu lucro contra corridas ciladas e assuma o controle do seu corre. Calculadora grátis, Manual Anti-Cilada e Co-Piloto M³ offline.">
+<meta name="description" content="Descubra o custo real de cada quilômetro, blinde seu lucro contra corridas ciladas e assuma o controle do seu corre.">
 <style>
-:root{--bg:#07090c;--card:#10141a;--line:#2a2f38;--gold:#d4af37;--green:#2ecc71;--text:#eef1f5;--muted:#c9ced6}
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
-body{background:var(--bg);color:var(--text);line-height:1.55}
-header{position:sticky;top:0;background:rgba(7,9,12,.92);display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);z-index:10}
-.logo{font-weight:800;letter-spacing:.06em;color:var(--gold)}
-.btn{display:inline-block;background:var(--green);color:#04150a;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:12px;text-align:center}
-.btn.gold{background:var(--gold);color:#1a1402}
-.btn.ghost{background:transparent;color:var(--gold);border:1.5px solid var(--gold)}
-.btn.small{padding:10px 18px}
-section{max-width:880px;margin:0 auto;padding:56px 20px}
-.kicker{color:var(--green);font-weight:700;letter-spacing:.14em;font-size:.8rem;text-transform:uppercase}
-h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.15;margin:14px 0}
-h2{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.2;margin:10px 0 14px}
-p{color:var(--muted);margin-bottom:14px}
-.hero{text-align:center;padding-top:70px}
-.hero img{width:150px;height:150px;object-fit:cover;border-radius:50%;border:3px solid var(--gold);margin-bottom:22px}
-.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:26px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:26px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
-.card h3{color:var(--gold);margin-bottom:8px}
-.card p{margin:0;font-size:.95rem}
-.num{font-size:2rem;font-weight:800;color:var(--green)}
-ul.check{list-style:none;margin:16px 0}
-ul.check li{padding:6px 0;color:var(--muted)}
-ul.check li::before{content:'✓ ';color:var(--green);font-weight:800}
-.offer{display:flex;flex-direction:column}
-.offer .price{font-size:2.2rem;font-weight:800;color:#fff;margin:10px 0 2px}
-.offer .price small{font-size:.9rem;color:var(--muted);font-weight:400}
-.offer ul.check{flex:1}
-.offer.featured{border:2px solid var(--green);position:relative}
-.badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--green);color:#04150a;font-weight:800;font-size:.75rem;padding:5px 14px;border-radius:99px;white-space:nowrap}
-.level{color:var(--green);font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.guarantee{text-align:center;border:1.5px dashed var(--gold);border-radius:16px;padding:28px;margin-top:34px}
-.guarantee h3{color:var(--gold);margin-bottom:8px}
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px}
-summary{font-weight:700;cursor:pointer}
-details p{margin-top:10px;font-size:.95rem}
-footer{border-top:1px solid var(--line);text-align:center;padding:34px 20px;color:var(--muted);font-size:.88rem}
-footer a{color:var(--gold);text-decoration:none}
-.strike{text-decoration:line-through;color:var(--muted)}
-.quiz-section{text-align:center;padding-top:56px}
-.quiz-section img.escudo{width:150px;height:150px;object-fit:cover;border-radius:50%;border:3px solid var(--gold);margin-bottom:22px;background:#000}
-.quiz-kicker{color:var(--gold);font-weight:700;letter-spacing:.14em;font-size:.8rem;text-transform:uppercase}
-.quiz-section h1 .gold{color:var(--gold)}
-.quiz-sub{max-width:640px;margin:0 auto 26px}
-.quiz-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 20px;max-width:640px;margin:0 auto;text-align:left}
-.progress{height:8px;background:#232a35;border-radius:99px;overflow:hidden;margin-bottom:8px}
-.progress>div{height:100%;width:0;background:linear-gradient(90deg,#9a7b24,var(--gold),#f0d27a);border-radius:99px;transition:width .35s ease}
-.step{color:var(--muted);font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
-.q{font-size:1.35rem;font-weight:800;line-height:1.25;margin-bottom:6px;color:var(--text)}
-.qsub{color:var(--muted);font-size:.95rem;margin-bottom:18px}
-.opt{display:block;width:100%;text-align:left;background:#0b0f14;border:1.5px solid var(--line);color:var(--text);font-size:1.05rem;font-weight:700;padding:18px;border-radius:14px;margin-bottom:12px;cursor:pointer;min-height:60px;font-family:inherit}
-.opt:active,.opt.sel{border-color:var(--gold);background:#1c1808}
-.back{background:none;border:none;color:var(--gold);font-size:.95rem;font-weight:700;cursor:pointer;padding:10px 4px;font-family:inherit}
-.quiz-cta{display:block;width:100%;font-size:1.08rem;padding:18px 20px;border-radius:14px;min-height:60px}
-.quiz-cta+.quiz-cta{margin-top:12px}
-.note{color:var(--muted);font-size:.85rem;text-align:center;margin-top:10px}
-.diag{border:1.5px solid var(--gold);border-radius:16px;padding:20px;margin:18px 0;background:#141007}
-.diag .label{color:var(--gold);font-weight:800;letter-spacing:.1em;font-size:.78rem;text-transform:uppercase}
-.perda{font-size:clamp(1.9rem,8vw,2.6rem);font-weight:900;line-height:1.1;margin:8px 0;color:#fff}
-.rows{margin:16px 0}
-.row{display:flex;justify-content:space-between;gap:14px;padding:12px 2px;border-bottom:1px solid var(--line);font-size:.98rem}
-.row span{color:var(--muted)}
-.row strong{text-align:right;white-space:nowrap;color:var(--text)}
-.gold-t{color:var(--gold)}
-.aviso{color:var(--muted);font-size:.85rem;border-left:3px solid var(--gold);padding:8px 12px;margin:16px 0;background:rgba(212,175,55,.06)}
-.hidden{display:none!important}
+:root { --bg: #070B14; --card: #0F172A; --border: rgba(255,255,255,0.08); --gold: #F59E0B; --green: #10B981; --text: #F8FAFC; --muted: #94A3B8; }
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); line-height: 1.6; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.badge { display: inline-block; padding: 6px 14px; border-radius: 99px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; background: rgba(245,158,11,0.12); color: var(--gold); border: 1px solid rgba(245,158,11,0.4); margin-bottom: 16px; }
+.btn { display: inline-block; padding: 16px 26px; border-radius: 12px; font-weight: 800; text-decoration: none; text-align: center; width: 100%; transition: 0.2s; }
+.btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.btn-gold { background: linear-gradient(135deg, #F59E0B, #D97706); color: #070B14; box-shadow: 0 10px 25px rgba(245,158,11,0.35); }
+.btn-green { background: linear-gradient(135deg, #10B981, #059669); color: #fff; box-shadow: 0 10px 25px rgba(16,185,129,0.3); }
+.btn-outline { background: rgba(255,255,255,0.05); color: var(--text); border: 1px solid var(--border); }
+header { padding: 14px 0; border-bottom: 1px solid var(--border); background: rgba(7,11,20,0.92); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 10; }
+.nav { display: flex; justify-content: space-between; align-items: center; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; color: var(--text); text-decoration: none; }
+.brand img { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; }
+.brand span { color: var(--gold); }
+.hero { padding: 56px 0 64px; text-align: center; background: radial-gradient(circle at top, rgba(245,158,11,0.14), transparent 65%); }
+.logo-box { width: 112px; height: 112px; margin: 0 auto 20px; border-radius: 24px; background: var(--card); border: 2px solid var(--gold); overflow: hidden; box-shadow: 0 15px 35px rgba(245,158,11,0.28); }
+.logo-box img { width: 100%; height: 100%; object-fit: cover; }
+.hero h1 { font-size: clamp(28px, 5vw, 48px); font-weight: 800; line-height: 1.15; max-width: 820px; margin: 0 auto 16px; }
+.hero h1 span { color: var(--gold); }
+.hero p { color: var(--muted); max-width: 660px; margin: 0 auto 18px; font-size: 17px; }
+.proof-pill { display: inline-block; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.35); color: #CBD5E1; padding: 10px 18px; border-radius: 12px; font-size: 15px; max-width: 680px; margin: 8px auto 28px; }
+.proof-pill strong { color: var(--green); }
+.hero-btns { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; max-width: 520px; margin: 0 auto 36px; }
+.hero-btns .btn { flex: 1 1 230px; }
+.hero-banner { max-width: 860px; margin: 0 auto; border-radius: 20px; overflow: hidden; border: 1px solid rgba(245,158,11,0.35); box-shadow: 0 25px 50px rgba(0,0,0,0.65); }
+.hero-banner img { width: 100%; display: block; }
+section { padding: 60px 0; border-top: 1px solid var(--border); }
+.sec-title { text-align: center; max-width: 680px; margin: 0 auto 40px; }
+.sec-title h2 { font-size: clamp(24px, 4vw, 34px); margin-bottom: 10px; }
+.sec-title p { color: var(--muted); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+.card.featured { border: 2px solid var(--gold); background: linear-gradient(180deg, #151F38 0%, #0F172A 100%); box-shadow: 0 20px 45px rgba(245,158,11,0.18); }
+.ribbon { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--gold); color: #070B14; font-size: 11px; font-weight: 800; padding: 4px 14px; border-radius: 99px; text-transform: uppercase; white-space: nowrap; }
+.card-img { width: 100%; aspect-ratio: 1/1; background: #070B14; border-radius: 14px; margin-bottom: 18px; overflow: hidden; border: 1px solid var(--border); }
+.card-img.wide { aspect-ratio: 16/10; }
+.card-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.level { color: var(--green); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+.card h3 { font-size: 21px; margin-bottom: 10px; color: var(--text); }
+.card p { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+.num { font-size: 28px; font-weight: 800; color: var(--gold); margin-bottom: 6px; }
+.list { list-style: none; margin-bottom: 22px; border-top: 1px solid var(--border); padding-top: 14px; }
+.list li { font-size: 14px; margin-bottom: 8px; color: #CBD5E1; }
+.price { font-size: 34px; font-weight: 800; margin: 6px 0 14px; color: #fff; }
+.price small { font-size: 15px; font-weight: 400; color: var(--muted); }
+.strike { text-decoration: line-through; color: var(--muted); }
+.checkout-note { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 10px; }
+.tool-box { background: var(--card); border: 1px solid rgba(16,185,129,0.4); border-radius: 22px; padding: 32px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: center; }
+.guarantee { text-align: center; border: 1.5px dashed var(--gold); background: rgba(245,158,11,0.04); border-radius: 18px; padding: 28px; margin-top: 38px; }
+.guarantee h3 { color: var(--gold); margin-bottom: 8px; font-size: 20px; }
+.guarantee p { color: var(--muted); max-width: 660px; margin: 0 auto; font-size: 15px; }
+.faq-wrap { max-width: 820px; margin: 0 auto; }
+details { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 22px; margin-bottom: 12px; }
+summary { font-weight: 700; cursor: pointer; color: var(--text); font-size: 16px; }
+details p { margin-top: 10px; font-size: 14.5px; color: var(--muted); }
+footer { border-top: 1px solid var(--border); text-align: center; padding: 40px 20px 90px; color: var(--muted); font-size: 13.5px; }
+footer a { color: var(--gold); text-decoration: none; font-weight: 700; }
+.wpp { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: #070B14; padding: 14px 20px; border-radius: 99px; font-weight: 800; text-decoration: none; box-shadow: 0 10px 25px rgba(37,211,102,0.35); z-index: 99; }
+@media (max-width: 768px) { .tool-box { grid-template-columns: 1fr; padding: 22px; } }
 </style>
 </head>
- <body>
+<body>
+
 <header>
-  <div class="logo">MÉTODO M³</div>
-  <a class="btn gold small" href="#ofertas">Ver Soluções</a>
+  <div class="container nav">
+    <a href="#" class="brand"><img src="escudo.jfif" alt="M3">MÉTODO <span>M³</span></a>
+    <a href="#ofertas" class="btn btn-gold" style="width:auto;padding:10px 18px;font-size:14px;">Ver Soluções</a>
+  </div>
 </header>
 
-<section class="quiz-section" id="quiz">
-  <img class="escudo" src="escudo.jfif" alt="Escudo M³">
-  <div class="quiz-kicker">Método M³ • Diagnóstico gratuito • Sem cadastro</div>
-  <h1>Quanto você <span class="gold">perde por mês</span> sem controle?</h1>
-  <p class="quiz-sub">6 perguntas rápidas, sem cadastro. A conta usa o custo real auditado de <strong style="color:var(--gold)">R$ 0,54 por km</strong> — gasolina, óleo, pneu, relação e manutenção somados. <strong style="color:var(--gold)">Mais de 70 mil km auditados. Mais de 14 mil entregas.</strong></p>
-  <div class="quiz-card" id="quizCard">
-    <div class="progress"><div id="bar"></div></div>
-    <div class="step" id="stepLabel">Pergunta 1 de 6</div>
-    <div id="quizBody"></div>
-    <button class="back hidden" id="backBtn" type="button">← Voltar</button>
+<div class="hero">
+  <div class="container">
+    <div class="logo-box"><img src="escudo.jfif" alt="Escudo M³"></div>
+    <div class="badge">Do Caderno ao Código • Gestão Inteligente de Mobilidade</div>
+    <h1>Pare de trocar o desgaste da sua moto por <span>dinheiro de troco</span>.</h1>
+    <p>Descubra o custo real de cada quilômetro rodado, blinde seu lucro contra corridas ciladas e assuma o controle total do seu corre diário.</p>
+    <div class="proof-pill"><strong>Mais de 70 mil km auditados. Mais de 14 mil entregas.</strong> Foi somando tudo que a cilada apareceu — e é essa soma que você vai aprender a fazer.</div>
+    <div class="hero-btns">
+      <a href="https://github.io" target="_blank" class="btn btn-green">Abrir Calculadora Grátis</a>
+      <a href="#ofertas" class="btn btn-outline">Conhecer o Ecossistema</a>
+    </div>
+    <div class="hero-banner">
+      <img src="mockup-copiloto.png" alt="Co-piloto M³">
+    </div>
   </div>
-  <div class="quiz-card hidden" id="resultCard"></div>
-</section>
-<section class="hero">
-  <img src="escudo.jfif" alt="Escudo M³">
-  <div class="kicker">Do Caderno ao Código • Gestão Inteligente de Mobilidade</div>
-  <h1>Pare de trocar o desgaste da sua moto por dinheiro de troco.</h1>
-  <p>Descubra o custo real de cada quilômetro rodado, blinde seu lucro contra corridas ciladas e assuma o controle total do seu corre diário.</p>
-  <p><strong style="color:var(--green)">Mais de 70 mil km auditados. Mais de 14 mil entregas.</strong> Foi somando tudo que a cilada apareceu — e é essa soma que você vai aprender a fazer.</p>
-  <div class="cta-row">
-    <a class="btn link-calc" href="#">Abrir Calculadora Grátis</a>
-    <a class="btn ghost" href="#ofertas">Conhecer o Ecossistema</a>
-  </div>
-</section>
+</div>
 <section>
-  <div class="kicker">O problema</div>
-  <h2>O prejuízo invisível de quem roda sem método</h2>
-  <p>Ver saldo no aplicativo no fim do dia não significa lucro. Sem separar o custo da máquina, você está apenas antecipando o dinheiro da próxima manutenção.</p>
-  <div class="grid">
-    <div class="card"><h3>A Ilusão do Bruto</h3><p>Fazer R$ 200 no dia parece ótimo até estourar uma relação, precisar trocar pneu ou fazer o motor sem ter um real reservado.</p></div>
-    <div class="card"><h3>Corridas Ciladas (Bate-Volta)</h3><p>Aceitar entregas longas com retorno vazio derruba seu ganho por KM pela metade e consome seu combustível e tempo.</p></div>
-    <div class="card"><h3>Dinheiro Misturado</h3><p>Quando o dinheiro da gasolina, da manutenção e das contas de casa ficam no mesmo bolso, a conta nunca fecha no fim do mês.</p></div>
+  <div class="container">
+    <div class="sec-title">
+      <div class="badge">O Problema</div>
+      <h2>O prejuízo invisível de quem roda sem método</h2>
+      <p>Ver saldo no aplicativo no fim do dia não significa lucro. Sem separar o custo da máquina, você está apenas antecipando o dinheiro da próxima manutenção.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><h3>A Ilusão do Bruto</h3><p>Fazer R$ 200 no dia parece ótimo até estourar uma relação, precisar trocar pneu ou fazer o motor sem ter um real reservado.</p></div>
+      <div class="card"><h3>Corridas Ciladas (Bate-Volta)</h3><p>Aceitar entregas longas com retorno vazio derruba seu ganho por KM pela metade e consome seu combustível e tempo.</p></div>
+      <div class="card"><h3>Dinheiro Misturado</h3><p>Quando o dinheiro da gasolina, da manutenção e das contas de casa ficam no mesmo bolso, a conta nunca fecha no fim do mês.</p></div>
+    </div>
   </div>
 </section>
-<section>
-  <div class="kicker">Acesso gratuito • Sem cadastro</div>
-  <h2>Calculadora M³ Anti-Cilada</h2>
-  <p>Simule em segundos o lucro líquido da rota, o fechamento dos 3 Potes e propostas de contrato fixo PJ antes de aceitar qualquer acordo.</p>
-  <ul class="check">
-    <li>Cálculo instantâneo de lucro líquido e ganho por KM</li>
-    <li>Simulador de fechamento de turno (3 Potes)</li>
-    <li>Auditoria de contrato fixo / PJ e calibragem do veículo</li>
-  </ul>
-  <a class="btn link-calc" href="#">Usar Calculadora M³ Agora</a>
-</section>
-<section>
-  <div class="kicker">A base do método</div>
-  <h2>O Protocolo dos 3 Potes</h2>
-  <p>A regra simples que separa quem vive apertado de quem constrói patrimônio sobre duas rodas.</p>
-  <div class="grid">
-    <div class="card"><div class="num">1</div><h3>Operação &amp; Manutenção</h3><p>Reserva intocável para gasolina, troca de óleo, pneu, relação e freios. Quando a peça gastar, o dinheiro já está esperando.</p></div>
-    <div class="card"><div class="num">2</div><h3>Patrimônio &amp; Taxas</h3><p>Fundo automático para cobrir a depreciação da moto e manter MEI, IPVA e seguro sempre em dia sem sustos.</p></div>
-    <div class="card"><div class="num">3</div><h3>Seu Salário Limpo</h3><p>O lucro líquido real que sobra livre para você levar para casa, cuidar da família e investir com tranquilidade.</p></div>
+
+<section id="calculadora">
+  <div class="container">
+    <div class="tool-box">
+      <div>
+        <div class="badge" style="color:var(--green);border-color:var(--green);background:rgba(16,185,129,0.1);">Acesso Gratuito • Sem Cadastro</div>
+        <h2 style="margin-bottom:12px;">Calculadora M³ Anti-Cilada</h2>
+        <p style="color:var(--muted);margin-bottom:20px;">Simule em segundos o lucro líquido da rota, o fechamento dos 3 Potes e propostas de contrato fixo PJ antes de aceitar qualquer acordo.</p>
+        <ul class="list">
+          <li>✓ Cálculo instantâneo de lucro líquido e ganho por KM</li>
+          <li>✓ Simulador de fechamento de turno (3 Potes)</li>
+          <li>✓ Auditoria de contrato fixo / PJ e calibragem do veículo</li>
+        </ul>
+        <a href="https://github.io" target="_blank" class="btn btn-green">Usar Calculadora M³ Agora</a>
+      </div>
+      <div class="card-img wide" style="margin:0;"><img src="calculadora.jfif" alt="Calculadora M³"></div>
+    </div>
   </div>
 </section>
+
+<section>
+  <div class="container">
+    <div class="sec-title">
+      <div class="badge">A Base do Método</div>
+      <h2>O Protocolo dos 3 Potes</h2>
+      <p>A regra simples que separa quem vive apertado de quem constrói patrimônio sobre duas rodas.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><div class="num">1</div><h3>Operação &amp; Manutenção</h3><p>Reserva intocável para gasolina, troca de óleo, pneu, relação e freios. Quando a peça gastar, o dinheiro já está esperando.</p></div>
+      <div class="card"><div class="num">2</div><h3>Patrimônio &amp; Taxas</h3><p>Fundo automático para cobrir a depreciação da moto e manter MEI, IPVA e seguro sempre em dia sem sustos.</p></div>
+      <div class="card"><div class="num">3</div><h3>Seu Salário Limpo</h3><p>O lucro líquido real que sobra livre para você levar para casa, cuidar da família e investir com tranquilidade.</p></div>
+    </div>
+  </div>
+</section>
+
 <section id="ofertas">
-  <div class="kicker">Ecossistema oficial</div>
-  <h2>Escolha seu nível de blindagem</h2>
-  <p>Acesso imediato via Hotmart. Comece pelo guia definitivo ou libere o aplicativo completo de gestão offline.</p>
-  <div class="grid">
-    <div class="card offer">
-      <div class="level">Nível 1 • Guia Definitivo</div>
-      <h3>Manual Anti-Cilada M³</h3>
-      <div class="price">R$ 27</div>
-      <p>Guia prático de 10 páginas sem enrolação para motoboys e entregadores fugirem do prejuízo invisível no dia a dia.</p>
-      <ul class="check">
-        <li>Custo real por km e piso mínimo aceitável</li>
-        <li>Protocolo dos 3 Potes passo a passo</li>
-        <li>Armadilha da pejotização e cofre de provas</li>
-        <li>Ficha de auditoria rápida pra preencher hoje</li>
-      </ul>
-      <a class="btn gold link-manual" href="#">Quero o Manual — R$ 27</a>
+  <div class="container">
+    <div class="sec-title">
+      <div class="badge">Ecossistema Oficial</div>
+      <h2>Escolha seu nível de blindagem</h2>
+      <p>Acesso imediato via Hotmart. Comece pelo guia definitivo ou libere o aplicativo completo de gestão offline.</p>
     </div>
-    <div class="card offer featured">
-      <div class="badge">MAIS ESCOLHIDO • ECONOMIZE R$ 9,90</div>
-      <div class="level">Blindagem Completa</div>
-      <h3>Manual + Calculadora Co-Piloto M³</h3>
-      <div class="price">R$ 37 <small><span class="strike">R$ 46,90</span></small></div>
-      <p>O guia que ensina o método + o app que faz a conta por você todos os dias.</p>
-      <ul class="check">
-        <li>Manual Anti-Cilada M³ completo</li>
-        <li>Calculadora Co-Piloto M³ V3 offline</li>
-        <li>Diário de Bordo e alertas de óleo/pneu</li>
-        <li>Acesso vitalício, sem mensalidade</li>
-      </ul>
-      <a class="btn link-combo" href="#">Quero o Combo — R$ 37</a>
-      <p style="font-size:.82rem;text-align:center;margin-top:10px">No checkout, marque a caixinha da calculadora por +R$ 10.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div>
+          <div class="card-img"><img src="capacombo.jfif" alt="Manual Anti-Cilada"></div>
+          <div class="level">Nível 1 • Guia Definitivo</div>
+          <h3>Manual Anti-Cilada M³</h3>
+          <div class="price">R$ 27</div>
+          <p>Guia prático de 10 páginas sem enrolação para motoboys e entregadores fugirem do prejuízo invisível no dia a dia.</p>
+          <ul class="list">
+            <li>✓ Custo real por km e piso mínimo aceitável</li>
+            <li>✓ Protocolo dos 3 Potes passo a passo</li>
+            <li>✓ Armadilha da pejotização e cofre de provas</li>
+            <li>✓ Ficha de auditoria rápida pra preencher hoje</li>
+          </ul>
+        </div>
+        <div>
+          <a href="https://hotmart.com" target="_blank" class="btn btn-gold">Quero o Manual — R$ 27</a>
+        </div>
+      </div>
+
+      <div class="card featured">
+        <div class="ribbon">MAIS ESCOLHIDO • ECONOMIZE R$ 9,90</div>
+        <div>
+          <div class="card-img"><img src="combo.jfif" alt="Combo M³"></div>
+          <div class="level">Blindagem Completa</div>
+          <h3>Manual + Calculadora Co-Piloto M³</h3>
+          <div class="price">R$ 37 <small><span class="strike">R$ 46,90</span></small></div>
+          <p>O guia que ensina o método + o app que faz a conta por você todos os dias.</p>
+          <ul class="list">
+            <li>✓ Manual Anti-Cilada M³ completo</li>
+            <li>✓ Calculadora Co-Piloto M³ V3 offline</li>
+            <li>✓ Diário de Bordo e alertas de óleo/pneu</li>
+            <li>✓ Acesso vitalício, sem mensalidade</li>
+          </ul>
+        </div>
+        <div>
+          <a href="https://hotmart.com" target="_blank" class="btn btn-green">Quero o Combo — R$ 37</a>
+          <p class="checkout-note">No checkout, marque a caixinha da calculadora por +R$ 10.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-img wide"><img src="mockup-copiloto.png" alt="Co-piloto M³"></div>
+          <div class="level">Nível 2 • App Offline</div>
+          <h3>Calculadora Co-Piloto M³ V3</h3>
+          <div class="price">R$ 19,90</div>
+          <p>O aplicativo completo de gestão no seu celular, funcionando 100% sem internet.</p>
+          <ul class="list">
+            <li>✓ Diário de Bordo embutido</li>
+            <li>✓ Protocolo 3 Potes automático</li>
+            <li>✓ Alertas de óleo, relação, pneus e freio</li>
+            <li>✓ Pagamento único, acesso vitalício</li>
+          </ul>
+        </div>
+        <div>
+          <a href="https://hotmart.com" target="_blank" class="btn btn-gold">Ativar Co-Piloto — R$ 19,90</a>
+        </div>
+      </div>
     </div>
-    <div class="card offer">
-      <div class="level">Nível 2 • App Offline</div>
-      <h3>Calculadora Co-Piloto M³ V3</h3>
-      <div class="price">R$ 19,90</div>
-      <p>O aplicativo completo de gestão no seu celular, funcionando 100% sem internet.</p>
-      <ul class="check">
-        <li>Diário de Bordo embutido</li>
-        <li>Protocolo 3 Potes automático</li>
-        <li>Alertas de óleo, relação, pneus e freio</li>
-        <li>Pagamento único, acesso vitalício</li>
-      </ul>
-      <a class="btn gold link-app" href="#">Ativar Co-Piloto — R$ 19,90</a>
+
+    <div class="guarantee">
+      <h3>🛡️ Garantia de 7 dias</h3>
+      <p>Se não fizer sentido pra sua operação, você pede o reembolso em até 7 dias pela Hotmart. Sem burocracia, sem ressentimento. O risco é meu, não seu.</p>
     </div>
-  </div>
-  <div class="guarantee">
-    <h3>🛡️ Garantia de 7 dias</h3>
-    <p>Se não fizer sentido pra sua operação, você pede o reembolso em até 7 dias pela Hotmart. Sem burocracia, sem ressentimento. O risco é meu, não seu.</p>
   </div>
 </section>
+
 <section>
-  <div class="kicker">Perguntas frequentes</div>
-  <h2>Antes de girar a chave</h2>
-  <details><summary>A calculadora completa funciona sem internet?</summary><p>Sim. A V3 é 100% offline, instalada na tela inicial do seu celular. Sem mensalidade e com acesso vitalício.</p></details>
-  <details><summary>Manual e calculadora são o mesmo produto?</summary><p>Não, são produtos separados: o Manual é o guia em PDF (R$ 27) e a calculadora é o app (R$ 19,90). Juntos no combo saem por R$ 37 — é só marcar a caixinha no checkout.</p></details>
-  <details><summary>Serve pra motorista de aplicativo e mototaxista?</summary><p>Serve. O método foi auditado em moto de entrega, mas custo por km, 3 Potes e piso mínimo valem pra carro de app, mototáxi e pequeno frotista.</p></details>
-  <details><summary>Como recebo depois de pagar?</summary><p>O acesso é imediato via Hotmart: você recebe o link no seu e-mail assim que o pagamento confirma.</p></details>
+  <div class="container">
+    <div class="sec-title">
+      <div class="badge">Perguntas Frequentes</div>
+      <h2>Antes de girar a chave</h2>
+    </div>
+    <div class="faq-wrap">
+      <details><summary>A calculadora completa funciona sem internet?</summary><p>Sim. A V3 é 100% offline, instalada na tela inicial do seu celular. Sem mensalidade e com acesso vitalício.</p></details>
+      <details><summary>Manual e calculadora são o mesmo produto?</summary><p>Não, são produtos separados: o Manual é o guia em PDF (R$ 27) e a calculadora é o app (R$ 19,90). Juntos no combo saem por R$ 37 — é só marcar a caixinha no checkout.</p></details>
+      <details><summary>Serve pra motorista de aplicativo e mototaxista?</summary><p>Serve. O método foi auditado em moto de entrega, mas custo por km, 3 Potes e piso mínimo valem pra carro de app, mototáxi e pequeno frotista.</p></details>
+      <details><summary>Como recebo depois de pagar?</summary><p>O acesso é imediato via Hotmart: você recebe o link no seu e-mail assim que o pagamento confirma.</p></details>
+    </div>
+  </div>
 </section>
+
 <footer>
-  <p><strong style="color:var(--gold)">MÉTODO M³ | MOTOBOY INTELIGENTE</strong></p>
-  <p>Motoboy na rua, gestão no bolso. <a class="link-insta" href="#" target="_blank" rel="noopener">@motoboyinteligente.oficial</a></p>
+  <p><strong style="color:var(--gold);font-size:15px;">MÉTODO M³ | MOTOBOY INTELIGENTE</strong></p>
+  <p style="margin:6px 0;">Motoboy na rua, gestão no bolso. <a href="https://instagram.com" target="_blank">@motoboyinteligente.oficial</a></p>
   <p>© 2026 Método M³. Todos os direitos reservados.</p>
 </footer>
 
-<script>
-var PROTO = "https:" + "//";
-var LINKS = {
-  calc: PROTO + "metodom3.github.io" + "/calculadora-m3motoboys/",
-  manual: PROTO + "pay." + "hotmart.com" + "/U108828902T?checkoutMode=10",
-  app: PROTO + "pay." + "hotmart.com" + "/M108919748U?checkoutMode=10",
-  insta: PROTO + "www." + "instagram.com" + "/motoboyinteligente.oficial/",
-  whats: PROTO + "wa.me" + "/5565996809676?text="
-};
-
-document.querySelectorAll(".link-calc").forEach(function(el){ el.href = LINKS.calc; });
-document.querySelectorAll(".link-manual").forEach(function(el){ el.href = LINKS.manual; });
-document.querySelectorAll(".link-combo").forEach(function(el){ el.href = LINKS.manual; });
-document.querySelectorAll(".link-app").forEach(function(el){ el.href = LINKS.app; });
-document.querySelectorAll(".link-insta").forEach(function(el){ el.href = LINKS.insta; });
-
-var CUSTO_KM = 0.54;
-
-var PERGUNTAS = [
-  { id:"kmDia", q:"Quantos km você roda por dia, em média?",
-    sub:"Conta ida, volta e retorno vazio. É aí que a cilada mora.",
-    opts:[
-      {t:"Até 80 km", v:60},
-      {t:"De 80 a 120 km", v:100},
-      {t:"De 120 a 180 km", v:150},
-      {t:"Mais de 180 km", v:220}
-    ]},
-  { id:"diasSemana", q:"Quantos dias por semana você roda?",
-    sub:"Semana normal, sem contar feriado parado.",
-    opts:[
-      {t:"3 ou 4 dias", v:4},
-      {t:"5 dias", v:5},
-      {t:"6 dias", v:6},
-      {t:"7 dias, sem folga", v:7}
-    ]},
-  { id:"fatDia", q:"Quanto você fatura por dia, em média?",
-    sub:"O valor bruto que aparece no app ou na mão, antes de qualquer gasto.",
-    opts:[
-      {t:"Até R$ 120", v:100},
-      {t:"De R$ 120 a R$ 200", v:160},
-      {t:"De R$ 200 a R$ 300", v:250},
-      {t:"Mais de R$ 300", v:350}
-    ]},
-  { id:"sabeCusto", q:"Você sabe quanto custa cada km da sua moto?",
-    sub:"Gasolina + óleo + pneu + relação + manutenção, tudo somado.",
-    opts:[
-      {t:"Sei, tenho a conta feita", v:"sim"},
-      {t:"Mais ou menos", v:"mais"},
-      {t:"Não faço ideia", v:"nao"}
-    ]},
-  { id:"reserva", q:"Você separa uma reserva pra manutenção?",
-    sub:"Dinheiro guardado pra quando o pneu, a relação ou o motor pedirem.",
-    opts:[
-      {t:"Sempre, é sagrado", v:"sempre"},
-      {t:"Às vezes, quando sobra", v:"asvezes"},
-      {t:"Nunca — pago quando quebra", v:"nunca"}
-    ]},
-  { id:"tempo", q:"Há quanto tempo você roda?",
-    sub:"Isso muda o tamanho do risco, não o seu valor.",
-    opts:[
-      {t:"Saí do CLT agora / tô começando", v:"clt"},
-      {t:"Menos de 1 ano", v:"1ano"},
-      {t:"De 1 a 3 anos", v:"3anos"},
-      {t:"Mais de 3 anos de pista", v:"veterano"}
-    ]}
-];
-
-function calcularQuiz(r){
-  var diasMes = Math.round(r.diasSemana * 52 / 12);
-  var kmMes = r.kmDia * diasMes;
-  var custoMes = kmMes * CUSTO_KM;
-  var fatMes = r.fatDia * diasMes;
-  var sobraReal = fatMes - custoMes;
-  var pctCusto = fatMes > 0 ? (custoMes / fatMes) * 100 : 0;
-
-  var risco = 0;
-  risco += (r.sabeCusto === "nao") ? 2 : (r.sabeCusto === "mais") ? 1 : 0;
-  risco += (r.reserva === "nunca") ? 2 : (r.reserva === "asvezes") ? 1 : 0;
-
-  var faixas = [[0.02,0.05],[0.06,0.10],[0.10,0.16],[0.16,0.24],[0.22,0.32]];
-  var f = faixas[risco];
-  var perdaMin = custoMes * f[0];
-  var perdaMax = custoMes * f[1];
-
-  return { diasMes:diasMes, kmMes:kmMes, custoMes:custoMes, fatMes:fatMes,
-           sobraReal:sobraReal, pctCusto:pctCusto, risco:risco,
-           perdaMin:perdaMin, perdaMax:perdaMax };
-}
-
-function brl(n){
-  return n.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
-}
-function num(n){ return n.toLocaleString("pt-BR"); }
-
-function diagnostico(r, c){
-  var txt = "";
-  if(c.risco >= 3){
-    txt = "Parceiro, você tá rodando no escuro: sem saber o custo do km e sem reserva, o faturamento engana. O dinheiro entra, mas a moto cobra depois — e cobra com juros, no dia que quebra.";
-  } else if(c.risco === 2){
-    txt = "Você já percebeu que tem conta pra fazer, mas ainda falta fechar o cerco. É nesse meio-termo que a corrida cilada e o retorno vazio comem o mês sem você ver.";
-  } else if(c.risco === 1){
-    txt = "Você tá no caminho certo. Com um ajuste fino — custo por km na ponta do lápis e reserva intocável — esse vazamento fecha de vez.";
-  } else {
-    txt = "Respeito: você já faz o que a maioria não faz. Pra você, o jogo agora é piso mínimo por corrida e fazer o dinheiro trabalhar nos 3 Potes.";
+ <a href="https://whatsapp.com" target="_blank" class="wpp">Falar no WhatsApp</a>
+ 
+ <script>
+document.querySelectorAll('a').forEach(link => {
+  const txt = link.textContent.toLowerCase();
+  if (txt.includes('whatsapp')) {
+    link.href = atob('aHR0cHM6Ly93YS5tZS81NTY1OTk2ODA5Njc2');
+  } else if (txt.includes('calculadora')) {
+    link.href = atob('aHR0cHM6Ly9tZXRvZG9tMy5naXRodWIuaW8vY2FsY3VsYWRvcmEtbTNtb3RvYm95cy8=');
+  } else if (txt.includes('manual') || txt.includes('combo')) {
+    link.href = atob('aHR0cHM6Ly9wYXkuaG90bWFydC5jb20vVTEwODgyODkwMlQ/Y2hlY2tvdXRNb2RlPTEw');
+  } else if (txt.includes('co-piloto')) {
+    link.href = atob('aHR0cHM6Ly9wYXkuaG90bWFydC5jb20vTTEwODkxOTc0OFU/Y2hlY2tvdXRNb2RlPTEw');
+  } else if (txt.includes('instagram') || txt.includes('motoboyinteligente')) {
+    link.href = atob('aHR0cHM6Ly93d3cuaW5zdGFncmFtLmNvbS9tb3RvYm95aW50ZWxpZ2VudGUub2ZpY2lhbC8=');
   }
-  if(r.tempo === "clt"){
-    txt += " E escuta: quem saiu do CLT precisa ouvir isso cedo — faturamento não é salário. Salário é o que sobra depois que a moto foi paga.";
-  } else if(r.tempo === "veterano"){
-    txt += " Com sua experiência de pista, imagina esse vazamento multiplicado pelos anos: é exatamente a conta que eu fiz depois de 70 mil km.";
-  }
-  if(c.sobraReal <= 0){
-    txt += " Atenção máxima: pela sua média, o custo da moto consome todo o faturamento. Sem mudar a conta, você tá pagando pra trabalhar.";
-  }
-  return txt;
-}
-
-var respostas = {}, atual = 0;
-var body = document.getElementById("quizBody");
-var bar = document.getElementById("bar");
-var stepLabel = document.getElementById("stepLabel");
-var backBtn = document.getElementById("backBtn");
-
-function render(){
-  var p = PERGUNTAS[atual];
-  bar.style.width = (atual / PERGUNTAS.length * 100) + "%";
-  stepLabel.textContent = "Pergunta " + (atual + 1) + " de " + PERGUNTAS.length;
-  backBtn.classList.toggle("hidden", atual === 0);
-  var html = '<div class="q">' + p.q + '</div><div class="qsub">' + p.sub + '</div>';
-  p.opts.forEach(function(o, i){
-    var sel = (respostas[p.id] === o.v) ? " sel" : "";
-    html += '<button type="button" class="opt' + sel + '" data-i="' + i + '">' + o.t + '</button>';
-  });
-  body.innerHTML = html;
-  Array.prototype.forEach.call(body.querySelectorAll(".opt"), function(btn){
-    btn.addEventListener("click", function(){
-      respostas[p.id] = p.opts[Number(btn.getAttribute("data-i"))].v;
-      btn.classList.add("sel");
-      setTimeout(function(){
-        if(atual < PERGUNTAS.length - 1){ atual++; render(); }
-        else { mostrarResultado(); }
-      }, 180);
-    });
-  });
-}
-backBtn.addEventListener("click", function(){ if(atual > 0){ atual--; render(); } });
-
-function mostrarResultado(){
-  var c = calcularQuiz(respostas);
-  document.getElementById("quizCard").classList.add("hidden");
-  var card = document.getElementById("resultCard");
-  card.classList.remove("hidden");
-
-  var msgWhats = "Fala, parceiro! Fiz o quiz do Método M³ e meu diagnóstico foi: rodo cerca de " +
-    num(c.kmMes) + " km/mês, custo real da moto de " + brl(c.custoMes) + "/mês e provavelmente " +
-    brl(c.perdaMin) + " a " + brl(c.perdaMax) + " somem por mês sem controle. Quero fechar esse vazamento.";
-  var linkWhats = LINKS.whats + encodeURIComponent(msgWhats);
-
-  card.innerHTML =
-    '<div class="quiz-kicker">Seu diagnóstico M³</div>' +
-    '<div class="diag"><div class="label">Provavelmente some sem controle</div>' +
-    '<div class="perda">' + brl(c.perdaMin) + ' a ' + brl(c.perdaMax) + '<span style="font-size:1rem;color:var(--muted)"> /mês</span></div>' +
-    '<p style="color:var(--muted);font-size:.95rem">Em corrida cilada aceita no escuro, retorno vazio não contado e manutenção paga no susto.</p></div>' +
-    '<div class="rows">' +
-      '<div class="row"><span>Você roda por mês</span><strong>' + num(c.kmMes) + ' km</strong></div>' +
-      '<div class="row"><span>Faturamento bruto estimado</span><strong>' + brl(c.fatMes) + '/mês</strong></div>' +
-      '<div class="row"><span>Custo real da moto (R$ 0,54/km)</span><strong>' + brl(c.custoMes) + '/mês</strong></div>' +
-      '<div class="row"><span>A moto consome do seu bruto</span><strong>' + c.pctCusto.toFixed(0) + '%</strong></div>' +
-      '<div class="row"><span>Sobra real antes das suas contas</span><strong class="gold-t">' + brl(c.sobraReal) + '/mês</strong></div>' +
-    '</div>' +
-    '<p style="color:var(--muted)">' + diagnostico(respostas, c) + '</p>' +
-    '<div class="aviso">Isso é uma <strong>estimativa</strong> feita com as suas respostas e o custo auditado de R$ 0,54/km. Sua moto, sua cidade e seu jeito de rodar mudam o número — a calculadora do Co-Piloto faz a conta exata com os seus dados.</div>' +
-    '<a class="btn gold quiz-cta" href="' + LINKS.manual + '">Fechar o vazamento — Combo R$ 37</a>' +
-    '<p class="note">Manual Anti-Cilada + Calculadora Co-Piloto M³ offline. No checkout, marque a caixinha da calculadora por +R$ 10. Garantia de 7 dias.</p>' +
-    '<a class="btn ghost quiz-cta" href="' + linkWhats + '" target="_blank" rel="noopener">Receber meu resultado no WhatsApp</a>' +
-    '<a class="btn ghost quiz-cta" href="#ofertas">Ver o combo e as soluções abaixo ↓</a>' +
-    '<button class="btn ghost quiz-cta" type="button" id="refazer" style="margin-top:12px">Refazer o quiz</button>';
-
-  document.getElementById("refazer").addEventListener("click", function(){
-    respostas = {}; atual = 0;
-    card.classList.add("hidden");
-    document.getElementById("quizCard").classList.remove("hidden");
-    render();
-    document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
-  });
-  document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
-}
-
-render();
+});
 </script>
 </body>
 </html>
+
