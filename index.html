@@ -1,4 +1,4 @@
-  <!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -7,12 +7,12 @@
 <meta name="description" content="Descubra o custo real de cada quilômetro, blinde seu lucro contra corridas ciladas e assuma o controle do seu corre.">
 <style>
 :root { --bg: #070B14; --card: #0F172A; --border: rgba(255,255,255,0.08); --gold: #F59E0B; --green: #10B981; --text: #F8FAFC; --muted: #94A3B8; }
-* { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
 html { scroll-behavior: smooth; }
 body { background: var(--bg); color: var(--text); line-height: 1.6; }
 .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 .badge { display: inline-block; padding: 6px 14px; border-radius: 99px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; background: rgba(245,158,11,0.12); color: var(--gold); border: 1px solid rgba(245,158,11,0.4); margin-bottom: 16px; }
-.btn { display: inline-block; padding: 16px 26px; border-radius: 12px; font-weight: 800; text-decoration: none; text-align: center; width: 100%; transition: 0.2s; }
+.btn { display: inline-block; padding: 16px 26px; border-radius: 12px; font-weight: 800; text-decoration: none; text-align: center; width: 100%; transition: 0.2s; border: none; cursor: pointer; font-size: 16px; }
 .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
 .btn-gold { background: linear-gradient(135deg, #F59E0B, #D97706); color: #070B14; box-shadow: 0 10px 25px rgba(245,158,11,0.35); }
 .btn-green { background: linear-gradient(135deg, #10B981, #059669); color: #fff; box-shadow: 0 10px 25px rgba(16,185,129,0.3); }
@@ -22,12 +22,12 @@ header { padding: 14px 0; border-bottom: 1px solid var(--border); background: rg
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; color: var(--text); text-decoration: none; }
 .brand img { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; }
 .brand span { color: var(--gold); }
-.hero { padding: 56px 0 64px; text-align: center; background: radial-gradient(circle at top, rgba(245,158,11,0.14), transparent 65%); }
-.logo-box { width: 112px; height: 112px; margin: 0 auto 20px; border-radius: 24px; background: var(--card); border: 2px solid var(--gold); overflow: hidden; box-shadow: 0 15px 35px rgba(245,158,11,0.28); }
+.hero { padding: 48px 0 64px; text-align: center; background: radial-gradient(circle at top, rgba(245,158,11,0.14), transparent 65%); }
+.logo-box { width: 104px; height: 104px; margin: 0 auto 18px; border-radius: 24px; background: var(--card); border: 2px solid var(--gold); overflow: hidden; box-shadow: 0 15px 35px rgba(245,158,11,0.28); }
 .logo-box img { width: 100%; height: 100%; object-fit: cover; }
-.hero h1 { font-size: clamp(28px, 5vw, 48px); font-weight: 800; line-height: 1.15; max-width: 820px; margin: 0 auto 16px; }
+.hero h1 { font-size: clamp(28px, 5vw, 46px); font-weight: 800; line-height: 1.15; max-width: 820px; margin: 0 auto 14px; }
 .hero h1 span { color: var(--gold); }
-.hero p { color: var(--muted); max-width: 660px; margin: 0 auto 18px; font-size: 17px; }
+.hero p { color: var(--muted); max-width: 660px; margin: 0 auto 22px; font-size: 16.5px; }
 .proof-pill { display: inline-block; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.35); color: #CBD5E1; padding: 10px 18px; border-radius: 12px; font-size: 15px; max-width: 680px; margin: 8px auto 28px; }
 .proof-pill strong { color: var(--green); }
 .hero-btns { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; max-width: 520px; margin: 0 auto 36px; }
@@ -66,6 +66,29 @@ details p { margin-top: 10px; font-size: 14.5px; color: var(--muted); }
 footer { border-top: 1px solid var(--border); text-align: center; padding: 40px 20px 90px; color: var(--muted); font-size: 13.5px; }
 footer a { color: var(--gold); text-decoration: none; font-weight: 700; }
 .wpp { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: #070B14; padding: 14px 20px; border-radius: 99px; font-weight: 800; text-decoration: none; box-shadow: 0 10px 25px rgba(37,211,102,0.35); z-index: 99; }
+
+/* ===== Quiz integrado no padrão Dark Navy da página ===== */
+.quiz-box { max-width: 660px; margin: 0 auto; background: var(--card); border: 1px solid rgba(245,158,11,0.35); border-radius: 20px; padding: 26px 22px; text-align: left; box-shadow: 0 25px 50px rgba(0,0,0,0.55); }
+.q-progress { height: 8px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; margin-bottom: 10px; }
+.q-progress > div { height: 100%; width: 0; background: linear-gradient(90deg, #D97706, var(--gold)); border-radius: 99px; transition: width 0.35s ease; }
+.q-step { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 14px; }
+.q-title { font-size: 21px; font-weight: 800; line-height: 1.25; margin-bottom: 6px; color: var(--text); }
+.q-sub { color: var(--muted); font-size: 14.5px; margin-bottom: 18px; }
+.q-opt { display: block; width: 100%; text-align: left; background: var(--bg); border: 1px solid var(--border); color: var(--text); font-size: 16px; font-weight: 700; padding: 16px 18px; border-radius: 12px; margin-bottom: 10px; cursor: pointer; min-height: 56px; transition: 0.15s; }
+.q-opt:hover { border-color: rgba(245,158,11,0.5); }
+.q-opt:active, .q-opt.sel { border-color: var(--gold); background: rgba(245,158,11,0.12); }
+.q-back { background: none; border: none; color: var(--gold); font-size: 14px; font-weight: 700; cursor: pointer; padding: 8px 4px; margin-top: 4px; }
+.q-diag { border: 1px solid rgba(245,158,11,0.45); border-radius: 16px; padding: 18px; margin: 14px 0 18px; background: rgba(245,158,11,0.06); }
+.q-diag-label { color: var(--gold); font-weight: 800; letter-spacing: 0.08em; font-size: 11.5px; text-transform: uppercase; }
+.q-perda { font-size: clamp(28px, 7vw, 40px); font-weight: 800; line-height: 1.15; margin: 6px 0; color: #fff; }
+.q-rows { margin: 14px 0; }
+.q-row { display: flex; justify-content: space-between; gap: 14px; padding: 11px 2px; border-bottom: 1px solid var(--border); font-size: 14.5px; }
+.q-row span { color: var(--muted); }
+.q-row strong { text-align: right; white-space: nowrap; color: var(--text); }
+.q-aviso { color: var(--muted); font-size: 13.5px; border-left: 3px solid var(--gold); padding: 10px 14px; margin: 16px 0; background: rgba(245,158,11,0.06); border-radius: 0 10px 10px 0; }
+.q-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.q-note { color: var(--muted); font-size: 12.5px; text-align: center; margin: 6px 0 4px; }
+.hidden { display: none !important; }
 @media (max-width: 768px) { .tool-box { grid-template-columns: 1fr; padding: 22px; } }
 </style>
 </head>
@@ -78,22 +101,38 @@ footer a { color: var(--gold); text-decoration: none; font-weight: 700; }
   </div>
 </header>
 
-<div class="hero">
+<div class="hero" id="quiz">
   <div class="container">
     <div class="logo-box"><img src="escudo.jfif" alt="Escudo M³"></div>
-    <div class="badge">Do Caderno ao Código • Gestão Inteligente de Mobilidade</div>
-    <h1>Pare de trocar o desgaste da sua moto por <span>dinheiro de troco</span>.</h1>
-    <p>Descubra o custo real de cada quilômetro rodado, blinde seu lucro contra corridas ciladas e assuma o controle total do seu corre diário.</p>
+    <div class="badge">Do Caderno ao Código • Diagnóstico Gratuito • Sem Cadastro</div>
+    <h1>Quanto você <span>perde por mês</span> sem controle?</h1>
+    <p>6 perguntas rápidas. A conta usa o custo real auditado de <strong style="color:var(--gold)">R$ 0,54 por km</strong> — gasolina, óleo, pneu, relação e manutenção somados.</p>
+    <div class="quiz-box" id="quizCard">
+      <div class="q-progress"><div id="bar"></div></div>
+      <div class="q-step" id="stepLabel">Pergunta 1 de 6</div>
+      <div id="quizBody"></div>
+      <button class="q-back hidden" id="backBtn" type="button">← Voltar</button>
+    </div>
+    <div class="quiz-box hidden" id="resultCard"></div>
+  </div>
+</div>
+
+<section>
+  <div class="container" style="text-align:center;">
+    <div class="badge">Gestão Inteligente de Mobilidade</div>
+    <h2 style="font-size:clamp(26px, 4.5vw, 40px); line-height:1.2; max-width:780px; margin:0 auto 14px;">Pare de trocar o desgaste da sua moto por <span style="color:var(--gold)">dinheiro de troco</span>.</h2>
+    <p style="color:var(--muted); max-width:660px; margin:0 auto 18px; font-size:16.5px;">Descubra o custo real de cada quilômetro rodado, blinde seu lucro contra corridas ciladas e assuma o controle total do seu corre diário.</p>
     <div class="proof-pill"><strong>Mais de 70 mil km auditados. Mais de 14 mil entregas.</strong> Foi somando tudo que a cilada apareceu — e é essa soma que você vai aprender a fazer.</div>
     <div class="hero-btns">
-      <a href="https://github.io" target="_blank" class="btn btn-green">Abrir Calculadora Grátis</a>
+      <a href="#" target="_blank" class="btn btn-green">Abrir Calculadora Grátis</a>
       <a href="#ofertas" class="btn btn-outline">Conhecer o Ecossistema</a>
     </div>
     <div class="hero-banner">
       <img src="mockup-copiloto.png" alt="Co-piloto M³">
     </div>
   </div>
-</div>
+</section>
+
 <section>
   <div class="container">
     <div class="sec-title">
@@ -121,7 +160,7 @@ footer a { color: var(--gold); text-decoration: none; font-weight: 700; }
           <li>✓ Simulador de fechamento de turno (3 Potes)</li>
           <li>✓ Auditoria de contrato fixo / PJ e calibragem do veículo</li>
         </ul>
-        <a href="https://github.io" target="_blank" class="btn btn-green">Usar Calculadora M³ Agora</a>
+        <a href="#" target="_blank" class="btn btn-green">Usar Calculadora M³ Agora</a>
       </div>
       <div class="card-img wide" style="margin:0;"><img src="calculadora.jfif" alt="Calculadora M³"></div>
     </div>
@@ -166,7 +205,7 @@ footer a { color: var(--gold); text-decoration: none; font-weight: 700; }
           </ul>
         </div>
         <div>
-          <a href="https://hotmart.com" target="_blank" class="btn btn-gold">Quero o Manual — R$ 27</a>
+          <a href="#" target="_blank" class="btn btn-gold">Quero o Manual — R$ 27</a>
         </div>
       </div>
 
@@ -186,7 +225,7 @@ footer a { color: var(--gold); text-decoration: none; font-weight: 700; }
           </ul>
         </div>
         <div>
-          <a href="https://hotmart.com" target="_blank" class="btn btn-green">Quero o Combo — R$ 37</a>
+          <a href="#" target="_blank" class="btn btn-green">Quero o Combo — R$ 37</a>
           <p class="checkout-note">No checkout, marque a caixinha da calculadora por +R$ 10.</p>
         </div>
       </div>
@@ -206,7 +245,7 @@ footer a { color: var(--gold); text-decoration: none; font-weight: 700; }
           </ul>
         </div>
         <div>
-          <a href="https://hotmart.com" target="_blank" class="btn btn-gold">Ativar Co-Piloto — R$ 19,90</a>
+          <a href="#" target="_blank" class="btn btn-gold">Ativar Co-Piloto — R$ 19,90</a>
         </div>
       </div>
     </div>
@@ -235,28 +274,210 @@ footer a { color: var(--gold); text-decoration: none; font-weight: 700; }
 
 <footer>
   <p><strong style="color:var(--gold);font-size:15px;">MÉTODO M³ | MOTOBOY INTELIGENTE</strong></p>
-  <p style="margin:6px 0;">Motoboy na rua, gestão no bolso. <a href="https://instagram.com" target="_blank">@motoboyinteligente.oficial</a></p>
+  <p style="margin:6px 0;">Motoboy na rua, gestão no bolso. <a href="#" target="_blank">@motoboyinteligente.oficial</a></p>
   <p>© 2026 Método M³. Todos os direitos reservados.</p>
 </footer>
 
- <a href="https://whatsapp.com" target="_blank" class="wpp">Falar no WhatsApp</a>
- 
- <script>
-document.querySelectorAll('a').forEach(link => {
-  const txt = link.textContent.toLowerCase();
-  if (txt.includes('whatsapp')) {
-    link.href = atob('aHR0cHM6Ly93YS5tZS81NTY1OTk2ODA5Njc2');
-  } else if (txt.includes('calculadora')) {
-    link.href = atob('aHR0cHM6Ly9tZXRvZG9tMy5naXRodWIuaW8vY2FsY3VsYWRvcmEtbTNtb3RvYm95cy8=');
-  } else if (txt.includes('manual') || txt.includes('combo')) {
-    link.href = atob('aHR0cHM6Ly9wYXkuaG90bWFydC5jb20vVTEwODgyODkwMlQ/Y2hlY2tvdXRNb2RlPTEw');
-  } else if (txt.includes('co-piloto')) {
-    link.href = atob('aHR0cHM6Ly9wYXkuaG90bWFydC5jb20vTTEwODkxOTc0OFU/Y2hlY2tvdXRNb2RlPTEw');
-  } else if (txt.includes('instagram') || txt.includes('motoboyinteligente')) {
-    link.href = atob('aHR0cHM6Ly93d3cuaW5zdGFncmFtLmNvbS9tb3RvYm95aW50ZWxpZ2VudGUub2ZpY2lhbC8=');
+<a href="#" target="_blank" class="wpp">Falar no WhatsApp</a>
+<script>
+var URL_CALC = atob('aHR0cHM6Ly9tZXRvZG9tMy5naXRodWIuaW8vY2FsY3VsYWRvcmEtbTNtb3RvYm95cy8=');
+var URL_MANUAL = atob('aHR0cHM6Ly9wYXkuaG90bWFydC5jb20vVTEwODgyODkwMlQ/Y2hlY2tvdXRNb2RlPTEw');
+var URL_APP = atob('aHR0cHM6Ly9wYXkuaG90bWFydC5jb20vTTEwODkxOTc0OFU/Y2hlY2tvdXRNb2RlPTEw');
+var URL_INSTA = atob('aHR0cHM6Ly93d3cuaW5zdGFncmFtLmNvbS9tb3RvYm95aW50ZWxpZ2VudGUub2ZpY2lhbC8=');
+var URL_WPP = atob('aHR0cHM6Ly93YS5tZS81NTY1OTk2ODA5Njc2');
+
+function aplicarLinks() {
+  document.querySelectorAll('a').forEach(function(link) {
+    var txt = link.textContent.toLowerCase();
+    if (link.classList.contains('wpp')) {
+      link.href = URL_WPP;
+    } else if (txt.includes('calculadora')) {
+      link.href = URL_CALC;
+    } else if (txt.includes('manual') || txt.includes('combo')) {
+      link.href = URL_MANUAL;
+    } else if (txt.includes('co-piloto')) {
+      link.href = URL_APP;
+    } else if (txt.includes('instagram') || txt.includes('motoboyinteligente')) {
+      link.href = URL_INSTA;
+    }
+  });
+}
+aplicarLinks();
+
+var CUSTO_KM = 0.54;
+
+var PERGUNTAS = [
+  { id:"kmDia", q:"Quantos km você roda por dia, em média?",
+    sub:"Conta ida, volta e retorno vazio. É aí que a cilada mora.",
+    opts:[
+      {t:"Até 80 km", v:60},
+      {t:"De 80 a 120 km", v:100},
+      {t:"De 120 a 180 km", v:150},
+      {t:"Mais de 180 km", v:220}
+    ]},
+  { id:"diasSemana", q:"Quantos dias por semana você roda?",
+    sub:"Semana normal, sem contar feriado parado.",
+    opts:[
+      {t:"3 ou 4 dias", v:4},
+      {t:"5 dias", v:5},
+      {t:"6 dias", v:6},
+      {t:"7 dias, sem folga", v:7}
+    ]},
+  { id:"fatDia", q:"Quanto você fatura por dia, em média?",
+    sub:"O valor bruto que aparece no app ou na mão, antes de qualquer gasto.",
+    opts:[
+      {t:"Até R$ 120", v:100},
+      {t:"De R$ 120 a R$ 200", v:160},
+      {t:"De R$ 200 a R$ 300", v:250},
+      {t:"Mais de R$ 300", v:350}
+    ]},
+  { id:"sabeCusto", q:"Você sabe quanto custa cada km da sua moto?",
+    sub:"Gasolina + óleo + pneu + relação + manutenção, tudo somado.",
+    opts:[
+      {t:"Sei, tenho a conta feita", v:"sim"},
+      {t:"Mais ou menos", v:"mais"},
+      {t:"Não faço ideia", v:"nao"}
+    ]},
+  { id:"reserva", q:"Você separa uma reserva pra manutenção?",
+    sub:"Dinheiro guardado pra quando o pneu, a relação ou o motor pedirem.",
+    opts:[
+      {t:"Sempre, é sagrado", v:"sempre"},
+      {t:"Às vezes, quando sobra", v:"asvezes"},
+      {t:"Nunca — pago quando quebra", v:"nunca"}
+    ]},
+  { id:"tempo", q:"Há quanto tempo você roda?",
+    sub:"Isso muda o tamanho do risco, não o seu valor.",
+    opts:[
+      {t:"Saí do CLT agora / tô começando", v:"clt"},
+      {t:"Menos de 1 ano", v:"1ano"},
+      {t:"De 1 a 3 anos", v:"3anos"},
+      {t:"Mais de 3 anos de pista", v:"veterano"}
+    ]}
+];
+
+function calcularQuiz(r){
+  var diasMes = Math.round(r.diasSemana * 52 / 12);
+  var kmMes = r.kmDia * diasMes;
+  var custoMes = kmMes * CUSTO_KM;
+  var fatMes = r.fatDia * diasMes;
+  var sobraReal = fatMes - custoMes;
+  var pctCusto = fatMes > 0 ? (custoMes / fatMes) * 100 : 0;
+
+  var risco = 0;
+  risco += (r.sabeCusto === "nao") ? 2 : (r.sabeCusto === "mais") ? 1 : 0;
+  risco += (r.reserva === "nunca") ? 2 : (r.reserva === "asvezes") ? 1 : 0;
+
+  var faixas = [[0.02,0.05],[0.06,0.10],[0.10,0.16],[0.16,0.24],[0.22,0.32]];
+  var f = faixas[risco];
+  var perdaMin = custoMes * f[0];
+  var perdaMax = custoMes * f[1];
+
+  return { diasMes:diasMes, kmMes:kmMes, custoMes:custoMes, fatMes:fatMes,
+           sobraReal:sobraReal, pctCusto:pctCusto, risco:risco,
+           perdaMin:perdaMin, perdaMax:perdaMax };
+}
+
+function brl(n){
+  return n.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+}
+function num(n){ return n.toLocaleString("pt-BR"); }
+
+function diagnostico(r, c){
+  var txt = "";
+  if(c.risco >= 3){
+    txt = "Parceiro, você tá rodando no escuro: sem saber o custo do km e sem reserva, o faturamento engana. O dinheiro entra, mas a moto cobra depois — e cobra com juros, no dia que quebra.";
+  } else if(c.risco === 2){
+    txt = "Você já percebeu que tem conta pra fazer, mas ainda falta fechar o cerco. É nesse meio-termo que a corrida cilada e o retorno vazio comem o mês sem você ver.";
+  } else if(c.risco === 1){
+    txt = "Você tá no caminho certo. Com um ajuste fino — custo por km na ponta do lápis e reserva intocável — esse vazamento fecha de vez.";
+  } else {
+    txt = "Respeito: você já faz o que a maioria não faz. Pra você, o jogo agora é piso mínimo por corrida e fazer o dinheiro trabalhar nos 3 Potes.";
   }
-});
+  if(r.tempo === "clt"){
+    txt += " E escuta: quem saiu do CLT precisa ouvir isso cedo — faturamento não é salário. Salário é o que sobra depois que a moto foi paga.";
+  } else if(r.tempo === "veterano"){
+    txt += " Com sua experiência de pista, imagina esse vazamento multiplicado pelos anos: é exatamente a conta que eu fiz depois de 70 mil km.";
+  }
+  if(c.sobraReal <= 0){
+    txt += " Atenção máxima: pela sua média, o custo da moto consome todo o faturamento. Sem mudar a conta, você tá pagando pra trabalhar.";
+  }
+  return txt;
+}
+
+var respostas = {}, atual = 0;
+var body = document.getElementById("quizBody");
+var bar = document.getElementById("bar");
+var stepLabel = document.getElementById("stepLabel");
+var backBtn = document.getElementById("backBtn");
+
+function render(){
+  var p = PERGUNTAS[atual];
+  bar.style.width = (atual / PERGUNTAS.length * 100) + "%";
+  stepLabel.textContent = "Pergunta " + (atual + 1) + " de " + PERGUNTAS.length;
+  backBtn.classList.toggle("hidden", atual === 0);
+  var html = '<div class="q-title">' + p.q + '</div><div class="q-sub">' + p.sub + '</div>';
+  p.opts.forEach(function(o, i){
+    var sel = (respostas[p.id] === o.v) ? " sel" : "";
+    html += '<button type="button" class="q-opt' + sel + '" data-i="' + i + '">' + o.t + '</button>';
+  });
+  body.innerHTML = html;
+  Array.prototype.forEach.call(body.querySelectorAll(".q-opt"), function(btn){
+    btn.addEventListener("click", function(){
+      respostas[p.id] = p.opts[Number(btn.getAttribute("data-i"))].v;
+      btn.classList.add("sel");
+      setTimeout(function(){
+        if(atual < PERGUNTAS.length - 1){ atual++; render(); }
+        else { mostrarResultado(); }
+      }, 180);
+    });
+  });
+}
+backBtn.addEventListener("click", function(){ if(atual > 0){ atual--; render(); } });
+
+function mostrarResultado(){
+  var c = calcularQuiz(respostas);
+  document.getElementById("quizCard").classList.add("hidden");
+  var card = document.getElementById("resultCard");
+  card.classList.remove("hidden");
+
+  var msgWhats = "Fala, parceiro! Fiz o quiz do Método M³ e meu diagnóstico foi: rodo cerca de " +
+    num(c.kmMes) + " km/mês, custo real da moto de " + brl(c.custoMes) + "/mês e provavelmente " +
+    brl(c.perdaMin) + " a " + brl(c.perdaMax) + " somem por mês sem controle. Quero fechar esse vazamento.";
+  var linkWhats = URL_WPP + "?text=" + encodeURIComponent(msgWhats);
+
+  card.innerHTML =
+    '<div class="badge" style="margin-bottom:10px;">Seu Diagnóstico M³</div>' +
+    '<div class="q-diag"><div class="q-diag-label">Provavelmente some sem controle</div>' +
+    '<div class="q-perda">' + brl(c.perdaMin) + ' a ' + brl(c.perdaMax) + '<span style="font-size:16px;color:var(--muted);font-weight:600"> /mês</span></div>' +
+    '<p style="color:var(--muted);font-size:14px;margin:0">Em corrida cilada aceita no escuro, retorno vazio não contado e manutenção paga no susto.</p></div>' +
+    '<div class="q-rows">' +
+      '<div class="q-row"><span>Você roda por mês</span><strong>' + num(c.kmMes) + ' km</strong></div>' +
+      '<div class="q-row"><span>Faturamento bruto estimado</span><strong>' + brl(c.fatMes) + '/mês</strong></div>' +
+      '<div class="q-row"><span>Custo real da moto (R$ 0,54/km)</span><strong>' + brl(c.custoMes) + '/mês</strong></div>' +
+      '<div class="q-row"><span>A moto consome do seu bruto</span><strong>' + c.pctCusto.toFixed(0) + '%</strong></div>' +
+      '<div class="q-row"><span>Sobra real antes das suas contas</span><strong style="color:var(--gold)">' + brl(c.sobraReal) + '/mês</strong></div>' +
+    '</div>' +
+    '<p style="color:var(--muted);font-size:15px;">' + diagnostico(respostas, c) + '</p>' +
+    '<div class="q-aviso">Isso é uma <strong>estimativa</strong> feita com as suas respostas e o custo auditado de R$ 0,54/km. Sua moto, sua cidade e seu jeito de rodar mudam o número — a calculadora do Co-Piloto faz a conta exata com os seus dados.</div>' +
+    '<div class="q-actions">' +
+      '<a class="btn btn-gold" href="' + URL_MANUAL + '" target="_blank">Fechar o vazamento — Combo R$ 37</a>' +
+      '<p class="q-note">Manual Anti-Cilada + Calculadora Co-Piloto M³ offline. No checkout, marque a caixinha da calculadora por +R$ 10. Garantia de 7 dias.</p>' +
+      '<a class="btn btn-green" href="' + linkWhats + '" target="_blank">Receber meu resultado no WhatsApp</a>' +
+      '<a class="btn btn-outline" href="#ofertas">Ver o combo e as soluções abaixo ↓</a>' +
+      '<button class="btn btn-outline" type="button" id="refazer">Refazer o quiz</button>' +
+    '</div>';
+
+  document.getElementById("refazer").addEventListener("click", function(){
+    respostas = {}; atual = 0;
+    card.classList.add("hidden");
+    document.getElementById("quizCard").classList.remove("hidden");
+    render();
+    document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
+  });
+  document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
+}
+
+render();
 </script>
 </body>
 </html>
-
